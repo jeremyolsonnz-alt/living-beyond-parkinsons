@@ -157,6 +157,8 @@
   .footer-copy{font-size:0.78rem;color:#444030;}
   :focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
   @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;}}
+  /* Draw each pathway when it scrolls into view (added 2026-10-26) */
+  .js-draw svg:not(.drawn) *{animation-play-state:paused !important;}
 </style>
 
 <script type="application/ld+json">
@@ -188,6 +190,7 @@
   }
 }
 </script>
+<script>if('IntersectionObserver' in window)document.documentElement.classList.add('js-draw');</script>
 </head>
 <body>
 
@@ -484,6 +487,31 @@
     var open = links.classList.toggle('open');
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+</script>
+<script>
+/* Pathway diagrams (added 2026-10-26):
+   1. widen each diagram just enough that no label is cut off at the edges;
+   2. draw the gold pathway when the diagram scrolls into view. */
+(function(){
+  var svgs=[].slice.call(document.querySelectorAll('svg[viewBox]'));
+  function fit(s){
+    var o=(s.dataset.vb||(s.dataset.vb=s.getAttribute('viewBox'))).split(/[ ,]+/).map(Number);
+    s.setAttribute('viewBox',o.join(' '));
+    try{var b=s.getBBox();}catch(e){return;}
+    if(!b.width)return;
+    var x0=Math.min(o[0],b.x-6),x1=Math.max(o[0]+o[2],b.x+b.width+6);
+    s.setAttribute('viewBox',[x0,o[1],x1-x0,o[3]].join(' '));
+  }
+  function fitAll(){svgs.forEach(fit);}
+  fitAll();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+  var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(fitAll,150);});
+  if(!document.documentElement.classList.contains('js-draw'))return;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('drawn');io.unobserve(e.target);}});
+  },{threshold:0.25});
+  document.querySelectorAll('svg').forEach(function(s){io.observe(s);});
+})();
 </script>
 </body>
 </html>
