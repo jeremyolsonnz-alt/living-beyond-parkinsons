@@ -127,6 +127,29 @@
   .footer .tagline{font-size:7pt;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-top:2.5mm;}
   .note{font-size:8pt;color:var(--muted);font-style:italic;margin-top:2mm;}
 
+  /* ---- phones ---- */
+  @media screen and (max-width:640px){
+    .masthead{padding:28px 20px 24px;}
+    .body{padding:24px 20px 0;}
+    .page-two{padding-top:24px;}
+    .pillar{flex-direction:column;gap:4px;}
+    .pillar .tag{flex:none;}
+    .pillar .detail{flex:none;min-width:0;}
+    .practices li{flex-wrap:wrap;gap:2px 12px;}
+    .practices .nm{flex:1 1 auto;}
+    .practices .ds{flex:1 0 100%;order:3;}
+    .cols{flex-direction:column;gap:24px;}
+    table.ev, table.ev tbody, table.ev tr, table.ev td{display:block;width:100%;}
+    table.ev tr:first-child{display:none;}
+    table.ev td{padding:0 0 12px;}
+    table.ev td:first-child{border-bottom:none;padding:12px 0 4px;white-space:normal;}
+    table.ev td:first-child br{display:none;}
+    .pillar p, .practices li, .cols p, ul.ticks li, .panel p, table.ev td{font-size:15px;line-height:1.55;}
+    .eyebrow, .pillar .tag, .practices .bg, .panel .lbl, .footer .tagline{font-size:11px;}
+    .footer{padding:24px 20px;}
+    .footer a, .footer .line, .note{font-size:14px;}
+  }
+
   @page{size:A4;margin:0;}
   @media print{
     body{background:#fff;}
@@ -166,7 +189,7 @@
           <h3>Guided Imagery Programme</h3>
           <p>Five audio-guided practices sharing one four-part structure, each carrying an honest evidence badge.</p>
           <ul class="practices">
-            <li><span class="nm">Walking Freely</span><span class="ds">gait and freezing of gait</span><span class="bg">Moderate</span></li>
+            <li><span class="nm">Walking Freely</span><span class="ds">gait and freezing of gait</span><span class="bg">Emerging</span></li>
             <li><span class="nm">Finding Flow</span><span class="ds">movement initiation, bradykinesia</span><span class="bg">Emerging</span></li>
             <li><span class="nm">Steady Ground</span><span class="ds">balance and postural stability</span><span class="bg">Emerging</span></li>
             <li><span class="nm">The Steady Hand</span><span class="ds">fine motor and handwriting</span><span class="bg">Emerging</span></li>
@@ -212,24 +235,24 @@
       <table class="ev">
         <tr><th>Domain</th><th>What the evidence shows</th></tr>
         <tr>
-          <td>Overall motor<br>symptoms</td>
+          <td>Overall motor <br>symptoms</td>
           <td>The most recent meta-analysis of imagery and observation trials using UPDRS-III as the primary outcome found no significant difference — six studies, 152 participants, null on and off medication. An earlier multicentre randomised trial found mental practice no better than relaxation for mobility. The site leads with both.</td>
         </tr>
         <tr>
-          <td>Gait and<br>freezing</td>
+          <td>Gait and <br>freezing</td>
           <td>Mixed, and the distinction matters. The encouraging freezing results come from <em>action observation</em> protocols — watching movement on video. The one randomised trial combining observation <em>with</em> imagery found no effect on freezing or balance. This site's practices are imagery. The research page says so, and directs anyone whose main concern is freezing toward physiotherapist cueing strategies and observation-based training instead.</td>
         </tr>
         <tr>
-          <td>Bradykinesia,<br>amplitude</td>
+          <td>Bradykinesia, <br>amplitude</td>
           <td>Short-term laboratory signals only — increased finger movement speed after a single observation session, persisting 48 hours; increased hand movement amplitude when imagery is added to observation. Kinematic outcomes, not clinical scales or daily function.</td>
         </tr>
         <tr>
-          <td>Tremor, fluctuations,<br>anxiety and mood</td>
+          <td>Tremor, fluctuations, <br>anxiety and mood</td>
           <td>The firmest ground. A randomised trial in a major neurology journal found a structured mind-body practice reduced anxiety and depression more than conventional exercise. Relaxation guided imagery has been shown to reduce tremor substantially on accelerometer measurement, and to increase "on" time in a pilot study — though both come from one small research group, with the pilot's three-month follow-up not reaching significance.</td>
         </tr>
         <tr>
-          <td>Comparison with<br>exercise</td>
-          <td>A Cochrane review of 154 trials and 7,837 participants — 60 trials and 2,721 participants for motor outcomes — found benefit across almost every exercise type. Set against six trials for imagery, the comparison is not close, and the site says so. Mind-body training appears in that review as its own category, with a small effect at low confidence.</td>
+          <td>Comparison with <br>exercise</td>
+          <td>A Cochrane review of 154 trials and 7,837 participants — 60 trials and 2,721 participants for motor outcomes — found benefit for most exercise types. Set against six trials for imagery, the comparison is not close, and the site says so. Mind-body training appears in that review as its own category, with a small effect at low confidence.</td>
         </tr>
         <tr>
           <td>Speech</td>
